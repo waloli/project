@@ -1,5 +1,5 @@
 import pygame
-
+import json
 
 def lands_on(old_y, new_y, x, plateform):
     return (old_y + 10 <= plateform.top
@@ -22,18 +22,9 @@ def is_pressed(button, player_pos, ghost_path):
 
 
 def load_level(filename):
-    level = {"platforms": []}
     with open(filename) as file:
-        for line in file:
-            parts = line.split()
-            name = parts[0]
-            numbers = [int(n) for n in parts[1:]]
-            if name == "platform":
-                level["platforms"].append(pygame.Rect(numbers))
-            elif name == "player":
-                level["player"] = pygame.Vector2(numbers)
-            else:
-                level[name] = pygame.Rect(numbers)
+        data = json.load(file)
+     
     return level
 
 
@@ -44,7 +35,7 @@ def main():
     running = True
     dt = 0
 
-    level = load_level("level1.txt")
+    level = load_level("level1.json")    
     button = level["button"]
     door = level["door"]
     goal = level["goal"]
