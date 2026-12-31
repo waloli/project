@@ -24,8 +24,13 @@ def is_pressed(button, player_pos, ghost_path):
 def load_level(filename):
     with open(filename) as file:
         data = json.load(file)
-     
-    return level
+     return {
+         "player" : pygame.vector2(data["player"])
+         "platforms" : [pygame.Rect(p) for p in data["platforms"]],
+         "button" : pygame.rect(data["button"]),
+         "door" : pygame.rect(data["door"]),
+         "goal" : pygame.rect(data["goal"]),
+    }
 
 
 def main():
