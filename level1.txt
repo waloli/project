@@ -1,0 +1,7 @@
+player 100 600
+button 470 700 60 20
+door 850 0 20 720
+goal 1100 290 30 30
+platform 200 580 250 20
+platform 550 450 250 20
+platform 900 320 250 20
